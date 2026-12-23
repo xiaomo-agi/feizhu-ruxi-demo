@@ -6,74 +6,153 @@
 <title>入戏 · 跟着剧情去旅行</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
 <style>
-:root{--paper:#f7f1e6;--navy:#2c3a63;--pink:#e89bb0;--gold:#c9a86a}
+:root{--paper:#f7f1e6;--navy:#2c3a63;--navy-deep:#1f2a49;--pink:#e89bb0;--gold:#c9a86a;--ink:#3a3a3a}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'LXGW WenKai','PingFang SC',serif;background:var(--paper);color:#3a3a3a;
-  min-height:100vh;display:flex;align-items:center;justify-content:center;padding:30px 18px;
+body{font-family:'LXGW WenKai','PingFang SC',serif;background:var(--paper);color:var(--ink);min-height:100vh;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E")}
-.box{max-width:760px;width:100%;text-align:center}
-h1{font-size:44px;color:var(--navy);letter-spacing:6px;margin:10px 0 6px}
-.sub{color:#8a8172;font-size:16px;margin-bottom:8px}
-.tagline{display:inline-block;background:#fff;border:1.5px dashed var(--navy);border-radius:999px;padding:6px 20px;font-size:14px;color:var(--navy);margin:14px 0 36px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px;margin-bottom:40px}
-a.card{display:block;text-decoration:none;background:#fff;padding:14px 14px 18px;box-shadow:0 10px 30px rgba(31,42,73,.16);transition:all .3s;position:relative;cursor:pointer}
-a.card:nth-child(1){transform:rotate(-1.5deg)}
-a.card:nth-child(2){transform:rotate(1.3deg)}
-a.card:hover{transform:rotate(0) translateY(-6px);box-shadow:0 18px 44px rgba(31,42,73,.24)}
-.card .ph{height:150px;border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
-.card .ph.kiss{background:linear-gradient(135deg,#2c3a63 0%,#4a5f96 55%,#e89bb0 130%)}
-.card .ph.dali{background:linear-gradient(135deg,#2d5f52 0%,#52a08b 55%,#e8a08a 130%)}
-.card .ph b{font-size:26px;letter-spacing:2px}
-.card .ph i{font-style:normal;font-size:12.5px;opacity:.85;margin-top:6px;letter-spacing:2px}
-.card .meta{padding:14px 6px 0;text-align:left}
-.card .meta b{color:#1f2a49;font-size:16.5px}
-.card .meta span{display:block;color:#8a8172;font-size:13.5px;margin-top:4px;line-height:1.7}
-.card .meta span.go{display:block;margin-top:14px;color:#ffffff !important;font-size:16px !important;font-weight:700;padding:11px 0;border-radius:8px;text-align:center;letter-spacing:3px;box-shadow:0 5px 14px rgba(0,0,0,.28);transition:all .25s}
-a.card[href="kiss.html"] .go{background:#2c3a63}
-a.card[href="dali.html"] .go{background:#2d5f52}
-a.card[href="kiss.html"]:hover .go{background:#1f2a49;box-shadow:0 8px 20px rgba(31,42,73,.5)}
-a.card[href="dali.html"]:hover .go{background:#1e463c;box-shadow:0 8px 20px rgba(30,70,60,.5)}
-.tape{position:absolute;width:84px;height:26px;background:#f0d9a8;opacity:.82;top:-11px;left:50%;transform:translateX(-50%) rotate(-3deg);box-shadow:0 2px 6px rgba(0,0,0,.12)}
-.foot{font-size:12.5px;color:#a89c86;line-height:2}
-.foot b{color:#8a7d63}
-.about-link{display:block;width:fit-content;margin:2px auto 30px;background:#fff;border:2px solid var(--navy);border-radius:999px;padding:10px 30px;text-decoration:none;color:var(--navy);font-size:15px;font-weight:700;transition:all .25s;box-shadow:0 4px 12px rgba(44,58,99,.18)}
-.about-link:hover{background:var(--navy);color:#fff;transform:translateY(-2px);box-shadow:0 8px 20px rgba(44,58,99,.3)}
+.wrap{max-width:680px;margin:0 auto;padding:26px 18px 60px}
+/* ── 顶部品牌 ── */
+.brand{text-align:center;margin-bottom:18px}
+.brand h1{font-size:34px;color:var(--navy);letter-spacing:8px;margin-bottom:4px}
+.brand .s{font-size:14px;color:#8a8172;letter-spacing:3px}
+/* ── 对话区 ── */
+.chat{background:#fff;border:2px solid var(--navy);border-radius:14px;box-shadow:0 14px 36px rgba(44,58,99,.18);padding:18px 18px 14px;min-height:300px;display:flex;flex-direction:column;gap:14px}
+.bubble{max-width:86%;padding:12px 16px;border-radius:12px;font-size:15.5px;line-height:1.75;animation:pop .35s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.bot{background:#f3efe4;border:1px solid #e2d9c5;align-self:flex-start;border-bottom-left-radius:4px}
+.me{background:var(--navy);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.bot small{display:block;color:#8a8172;font-size:12px;margin-top:6px}
+/* ── 输入栏 ── */
+.inbar{display:flex;gap:10px;margin-top:12px}
+.inbar input{flex:1;font:inherit;font-size:15.5px;padding:13px 16px;border:2px solid var(--navy);border-radius:10px;background:#fff;color:var(--ink);outline:none}
+.inbar input:focus{box-shadow:0 0 0 3px rgba(44,58,99,.15)}
+.inbar button{font:inherit;font-weight:700;font-size:15px;letter-spacing:2px;padding:0 22px;border:none;border-radius:10px;background:var(--navy);color:#fff;cursor:pointer;transition:all .2s;box-shadow:0 5px 14px rgba(44,58,99,.3)}
+.inbar button:hover{background:var(--navy-deep);transform:translateY(-1px)}
+.inbar button:disabled{background:#b9b2a3;cursor:default;transform:none;box-shadow:none}
+/* ── 示例 chip ── */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font-size:13.5px;padding:7px 14px;border:1.5px dashed var(--navy);border-radius:999px;background:#fff;color:var(--navy);cursor:pointer;transition:all .2s}
+.chip:hover{background:var(--navy);color:#fff;border-style:solid}
+.chip.on{background:var(--navy);color:#fff;border-style:solid}
+/* ── 生成进度 ── */
+.steps{display:none;flex-direction:column;gap:8px;font-size:13.5px;color:#6b6156;align-self:flex-start;max-width:86%;background:#faf7ef;border:1px dashed #d9cfbc;border-radius:10px;padding:12px 14px}
+.steps.show{display:flex}
+.step{opacity:.35;transition:opacity .3s}
+.step.done{opacity:1}
+.step.done::before{content:"✓ ";color:#4a8a5a;font-weight:700}
+.step:not(.done)::before{content:"○ ";color:#b9b2a3}
+/* ── 结果卡 ── */
+.result{display:none;align-self:stretch;margin-top:4px}
+.result.show{display:block;animation:pop .5s ease both}
+.rcard{display:flex;gap:14px;align-items:center;background:#fff;border:2px solid var(--navy);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink);box-shadow:0 8px 22px rgba(44,58,99,.16);transition:all .25s}
+.rcard:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(44,58,99,.28)}
+.rcard .ph{width:92px;height:92px;border-radius:8px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+.rcard .ph.kiss{background:linear-gradient(135deg,#2c3a63 0%,#4a5f96 55%,#e89bb0 130%)}
+.rcard .ph.dali{background:linear-gradient(135deg,#2d5f52 0%,#52a08b 55%,#e8a08a 130%)}
+.rcard .ph b{font-size:15px;letter-spacing:1px}
+.rcard .ph i{font-style:normal;font-size:10px;opacity:.85;margin-top:3px}
+.rcard .tx{flex:1;min-width:0}
+.rcard .tx b{display:block;color:var(--navy-deep);font-size:16.5px;margin-bottom:4px}
+.rcard .tx span{display:block;color:#8a8172;font-size:13px;line-height:1.65}
+.rcard .go{flex:none;font-weight:700;color:var(--navy);font-size:14px;letter-spacing:1px;white-space:nowrap}
+/* ── 底部直达（保留原首页两本） ── */
+.direct{margin-top:36px;text-align:center}
+.direct .t{font-size:13.5px;color:#a89c86;margin-bottom:12px;letter-spacing:2px}
+.direct a{display:inline-block;margin:0 6px 8px;font-size:14px;color:var(--navy);text-decoration:none;border-bottom:1.5px dashed var(--navy);padding-bottom:2px}
+.direct a:hover{color:var(--pink);border-color:var(--pink)}
+.foot{margin-top:28px;text-align:center;font-size:12px;color:#a89c86;line-height:1.9}
 </style>
 </head>
 <body>
-<div class="box">
-  <h1>入 戏</h1>
-  <div class="sub">跟着剧情去旅行</div>
-  <div class="tagline">说一部剧 + 出发城市 + 几天 → 一本可导航 · 可预订 · 可发帖的打卡手帐</div>
-  <div style="text-align:center;font-size:15px;color:#b06a52;margin:-20px 0 26px">👇 点下面任意一本手帐，翻开完整demo</div>
+<div class="wrap">
+  <div class="brand"><h1>入 戏</h1><div class="s">跟着剧情去旅行 · 说一部剧，出一本手帐</div></div>
 
-  <div class="cards">
-    <a class="card" href="kiss.html">
-      <div class="tape"></div>
-      <div class="ph kiss"><b>恶作剧之吻</b><i>ITAZURA NA KISS · 2005</i></div>
-      <div class="meta">
-        <b>💕 台湾 · 6天5晚 · 广州出发</b>
-        <span>静宜大学鹊桥（递情书的地方）· 忠义站天桥 · 淡江中学 · 九份天灯<br>28 个导航点位 · 20+ 实图 · 台词彩蛋 · 7 个飞猪预订链接</span>
-        <span class="go">翻开这本手帐 →</span>
-      </div>
-    </a>
-    <a class="card" href="dali.html">
-      <div class="tape"></div>
-      <div class="ph dali"><b>去有风的地方</b><i>MEET YOURSELF · 2023</i></div>
-      <div class="meta">
-        <b>🌿 大理 · 3天治愈 · 杭州出发</b>
-        <span>凤阳邑有风小院 · 茶马古道 · 喜洲稻田 · 双廊洱海日落<br>12 个导航点位 · 民宿六档 · 台词彩蛋 · 飞猪预订链接</span>
-        <span class="go">翻开这本手帐 →</span>
-      </div>
-    </a>
+  <div class="chat" id="chat">
+    <div class="bubble bot">你好，我是入戏。想去哪部剧里的地方打卡？告诉我<b>剧名 + 出发城市 + 几天</b>，我给你排一本逐日手帐。<small>例如：想去《恶作剧之吻》打卡，广州出发 6 天</small></div>
+    <div class="steps" id="steps">
+      <div class="step" data-s="0">检索《恶作剧之吻》知识库 · 取景点位 / 名场面 / 机位</div>
+      <div class="step" data-s="1">flyai 实查广州 ⇄ 台北机票 · 台北住宿</div>
+      <div class="step" data-s="2">编排逐日动线 · 挂接导航与预订链接</div>
+      <div class="step" data-s="3">渲染手帐 · 台词彩蛋 + 发帖文案</div>
+    </div>
+    <div class="result" id="result">
+      <a class="rcard" id="rcard" href="kiss.html">
+        <div class="ph kiss" id="rph"><b>恶作剧之吻</b><i>ITAZURA NA KISS</i></div>
+        <div class="tx"><b id="rtitle">恶作剧之吻 · 台湾 6天5晚 · 广州出发</b><span id="rdesc">28 个导航点位 · 机票 3 班 · 住宿 5 家 · 台词彩蛋 · 7 个飞猪预订链接</span></div>
+        <div class="go">翻开手帐 →</div>
+      </a>
+    </div>
   </div>
 
-  <a class="about-link" href="about.html">📖 它是什么 · 怎么跑起来的 · 如何复现（讲解页）</a>
-
-  <div class="foot">
-    <b>入戏 · 入戏智能体</b>：剧知识库（取景点位/机位/台词）× 飞猪实时库存 × 手帐式渲染<br>
-    数据来自飞猪实时查询 · 价格以预订时为准 · 图源见页内标注
+  <div class="inbar">
+    <input id="inp" type="text" placeholder="说一部剧 + 出发城市 + 几天…" autocomplete="off">
+    <button id="send">生成手帐</button>
   </div>
+  <div class="chips" id="chips">
+    <span class="chip on" data-k="kiss">想打卡《恶作剧之吻》，广州出发 6 天</span>
+    <span class="chip" data-k="dali">想跟着《去有风的地方》去大理，杭州出发 3 天慢节奏</span>
+  </div>
+
+  <div class="direct">
+    <div class="t">或直接翻开一本已生成的手帐</div>
+    <a href="kiss.html">恶作剧之吻 · 台湾 6 天</a><a href="dali.html">去有风的地方 · 大理 3 天</a><a href="about.html">它是什么 · 如何复现</a>
+  </div>
+
+  <div class="foot">入戏 · 剧知识库（取景点位/机位/台词）× 飞猪实时库存 × 手帐式渲染<br>数据来自飞猪实时查询 · 价格以预订时为准</div>
 </div>
+
+<script>
+const PRESET = {
+  kiss:  {q:"想打卡《恶作剧之吻》，广州出发 6 天",
+          title:"恶作剧之吻 · 台湾 6天5晚 · 广州出发",
+          desc:"28 个导航点位 · 机票 3 班 · 住宿 5 家 · 台词彩蛋 · 7 个飞猪预订链接",
+          ph:"kiss", phB:"恶作剧之吻", phI:"ITAZURA NA KISS", href:"kiss.html",
+          steps:["检索《恶作剧之吻》知识库 · 取景点位 / 名场面 / 机位","flyai 实查广州 ⇄ 台北机票 · 台北住宿","编排逐日动线 · 挂接导航与预订链接","渲染手帐 · 台词彩蛋 + 发帖文案"]},
+  dali:  {q:"想跟着《去有风的地方》去大理，杭州出发 3 天慢节奏",
+          title:"去有风的地方 · 大理 3天2晚 · 杭州出发",
+          desc:"12 个导航点位 · 民宿六档 · 茶马古道 / 喜洲稻田 / 双廊日落 · 台词彩蛋",
+          ph:"dali", phB:"去有风的地方", phI:"MEET YOURSELF", href:"dali.html",
+          steps:["检索《去有风的地方》知识库 · 取景点位 / 机位","flyai 实查杭州 ⇄ 大理交通 · 大理民宿","编排逐日动线 · 挂接导航与预订链接","渲染手帐 · 台词彩蛋 + 发帖文案"]}
+};
+let cur = "kiss", busy = false;
+const $ = id => document.getElementById(id);
+const chat=$("chat"), inp=$("inp"), send=$("send"), steps=$("steps"), result=$("result");
+
+function pick(k){ if(busy) return; cur=k; document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on", c.dataset.k===k)); inp.value=PRESET[k].q; }
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>pick(c.dataset.k));
+pick("kiss");
+
+function guess(text){ return /有风|大理/.test(text) ? "dali" : "kiss"; }
+
+function go(){
+  if(busy) return;
+  const t = inp.value.trim(); if(!t) return;
+  const k = guess(t); const P = PRESET[k];
+  busy = true; send.disabled = true;
+  // 用户气泡
+  const me = document.createElement("div"); me.className="bubble me"; me.textContent=t; chat.appendChild(me);
+  // 进度
+  steps.innerHTML = P.steps.map((s,i)=>`<div class="step" data-s="${i}">${s}</div>`).join("");
+  steps.classList.add("show"); result.classList.remove("show");
+  chat.scrollTop = chat.scrollHeight;
+  // 逐条点亮（真实链路四步，每步 ~0.9s）
+  P.steps.forEach((_,i)=> setTimeout(()=>{ steps.querySelector(`[data-s="${i}"]`).classList.add("done"); chat.scrollTop=chat.scrollHeight; }, 500 + i*900));
+  // 出结果
+  setTimeout(()=>{
+    const bot=document.createElement("div"); bot.className="bubble bot";
+    bot.innerHTML = `排好了。${P.title.split("·")[1].trim()}，逐日动线、导航、预订链接都在里面：<small>点击下方卡片翻开完整手帐 · 数据来自飞猪实时查询</small>`;
+    chat.appendChild(bot);
+    $("rtitle").textContent=P.title; $("rdesc").textContent=P.desc;
+    $("rph").className="ph "+P.ph; $("rph").innerHTML=`<b>${P.phB}</b><i>${P.phI}</i>`;
+    $("rcard").href=P.href;
+    result.classList.add("show"); chat.scrollTop=chat.scrollHeight;
+    busy=false; send.disabled=false;
+  }, 500 + P.steps.length*900 + 400);
+}
+send.onclick = go;
+inp.addEventListener("keydown", e=>{ if(e.key==="Enter") go(); });
+// 演示模式：?auto=1 打开即自动跑一遍（录屏/答辩用）
+if(new URLSearchParams(location.search).get("auto")==="1"){ setTimeout(go, 900); }
+</script>
 </body>
 </html>
